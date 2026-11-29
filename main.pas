@@ -297,20 +297,21 @@ begin
   y := cardys[aplayer];
   if (aplayer = fgame.player) and (fgame.phase <> ph_over) then
     fcardframe.paint(acanvas, mp(x - framemargin, y - framemargin));
-  fpieces[aplayer].paint(acanvas, mp(x + 8, y + 8));
+  fsmallpieces[aplayer].paint(acanvas, mp(x + 7, y + 13));
   acanvas.font.color := textcolor;
   acanvas.font.height := 18;
   acanvas.font.style := [fs_bold];
-  drawtext(acanvas, colortext(aplayer), mr(x + 64, y + 8, cardwidth - 72, 48), [tf_ycentered]);
+  drawtext(acanvas, colortext(aplayer), mr(x + 28, y + 8, cardwidth - 36, 24), [tf_ycentered]);
   acanvas.font.height := 13;
   acanvas.font.style := [];
-  drawrow(y + 64, rs(rs_reserve), '');
+  drawrow(y + 40, rs(rs_reserve), '');
   for i := 0 to piecesperplayer - 1 do
     if i < fgame.hand[aplayer] then
-      fsmallpieces[aplayer].paint(acanvas, mp(x + 5 + i * slotsize, y + 84))
+      fsmallpieces[aplayer].paint(acanvas, mp(x + 5 + i * slotsize, y + 60))
     else
-      fslot.paint(acanvas, mp(x + 5 + i * slotsize, y + 84));
-  drawrow(y + 108, rs(rs_onboard), msestring(inttostr(fgame.countpieces(aplayer))));
+      fslot.paint(acanvas, mp(x + 5 + i * slotsize, y + 60));
+  drawrow(y + 84, rs(rs_onboard), msestring(inttostr(fgame.countpieces(aplayer))));
+  drawrow(y + 108, rs(rs_lost), msestring(inttostr(fgame.countlost(aplayer))));
   drawrow(y + 132, rs(rs_phase), phasename(aplayer));
 end;
 

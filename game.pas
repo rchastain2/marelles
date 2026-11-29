@@ -39,6 +39,7 @@ type
     function move(const afrom, ato: integer): boolean;
     function remove(const aindex: integer): boolean;
     function countpieces(const aplayer: integer): integer;
+    function countlost(const aplayer: integer): integer;
     function isinmill(const aindex: integer): boolean;
     function maytake(const aindex: integer): boolean;
     function mayjump(const aplayer: integer): boolean;
@@ -116,6 +117,11 @@ end;
 function tgame.gethand(const aplayer: integer): integer;
 begin
   result := fhand[aplayer];
+end;
+
+function tgame.countlost(const aplayer: integer): integer;
+begin
+  result := piecesperplayer - fhand[aplayer] - countpieces(aplayer);
 end;
 
 function tgame.countpieces(const aplayer: integer): integer;

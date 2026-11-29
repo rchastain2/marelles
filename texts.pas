@@ -24,6 +24,7 @@ resourcestring
   rs_enginenotfound = 'Morris Engine introuvable : %s le remplace';
   rs_reserve = 'Réserve';
   rs_onboard = 'Sur le plateau';
+  rs_lost = 'Perdus';
   rs_phase = 'Phase';
   rs_phaseplace = 'pose';
   rs_phasemove = 'déplacement';

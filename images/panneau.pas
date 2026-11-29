@@ -25,7 +25,6 @@ const
   cardwidth = 136;
   cardheight = 160;
   cardys: array[0..1] of integer = (8, 344);
-  cardradius = 8;
   framemargin = 4;
   slotsize = 14;
   slotradius = 5.5;
@@ -46,11 +45,12 @@ begin
     y2 := cardys[i] + cardheight - 0.5;
     agg^.noLine();
     agg^.fillColor(0, 0, 0, 50);
-    agg^.roundedRect(x1 + 2, y1 + 3, x2 + 2, y2 + 3, cardradius);
+    agg^.rectangle(x1 + 2, y1 + 3, x2 + 2, y2 + 3);
     agg^.fillColor(250, 242, 222, 215);
     agg^.lineColor(90, 60, 30, 170);
     agg^.lineWidth(1.2);
-    agg^.roundedRect(x1, y1, x2, y2, cardradius);
+    agg^.lineJoin(JoinMiter);
+    agg^.rectangle(x1, y1, x2, y2);
   end;
   dispose(agg, destruct);
 end;
@@ -80,12 +80,13 @@ var
 begin
   m := framemargin;
   agg^.noFill();
+  agg^.lineJoin(JoinMiter);
   agg^.lineColor(46, 184, 72, 70);
   agg^.lineWidth(6);
-  agg^.roundedRect(m, m, awidth - m, aheight - m, cardradius);
+  agg^.rectangle(m, m, awidth - m, aheight - m);
   agg^.lineColor(46, 184, 72);
   agg^.lineWidth(3);
-  agg^.roundedRect(m, m, awidth - m, aheight - m, cardradius);
+  agg^.rectangle(m, m, awidth - m, aheight - m);
 end;
 
 procedure drawslot(const agg: agg2d_ptr; const asize: integer);
